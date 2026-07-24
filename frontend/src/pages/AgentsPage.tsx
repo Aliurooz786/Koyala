@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Plus } from 'lucide-react'
+import { Bot, Plus, Users } from 'lucide-react'
 import { AgentCard } from '@/features/agents/components/AgentCard'
 import { AgentFormDialog } from '@/features/agents/components/AgentFormDialog'
 import { DeleteAgentDialog } from '@/features/agents/components/DeleteAgentDialog'
@@ -66,6 +66,7 @@ export function AgentsPage() {
       <div>
         <PageHeader title="Agents" description="Manage AI council members by team." />
         <EmptyState
+          icon={Users}
           title="Create a team first"
           description="Agents belong to a team. Create a team, then staff it with agents."
           actionLabel="Go to Teams"
@@ -127,6 +128,7 @@ export function AgentsPage() {
 
       {!agentsQuery.isLoading && !agentsQuery.isError && agentsQuery.data?.length === 0 ? (
         <EmptyState
+          icon={Bot}
           title="No agents on this team"
           description="Create agents such as Architect, Backend Engineer, QA Engineer, and Critic."
           actionLabel="Create Agent"

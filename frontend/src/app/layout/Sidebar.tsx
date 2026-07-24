@@ -43,7 +43,7 @@ export function Sidebar({ mobileOpen, onCloseMobile, collapsed, onToggleCollapse
       >
         <div className={cn('flex h-16 items-center border-b border-border px-4', collapsed && 'justify-center px-2')}>
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary font-display text-sm font-bold text-primary-foreground shadow-sm">
               K
             </div>
             {!collapsed ? (

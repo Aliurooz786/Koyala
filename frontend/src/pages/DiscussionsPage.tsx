@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { Plus } from 'lucide-react'
+import { MessagesSquare, Plus } from 'lucide-react'
 import { DiscussionCard } from '@/features/discussions/components/DiscussionCard'
 import { useDiscussions } from '@/features/discussions/hooks/useDiscussions'
 import { EmptyState, ErrorState, PageHeader } from '@/components/shared/PageStates'
@@ -12,7 +12,7 @@ export function DiscussionsPage() {
   const { data, isLoading, isError, error, refetch, isFetching } = useDiscussions()
 
   return (
-    <div>
+    <div className="mx-auto max-w-6xl">
       <PageHeader
         title="Discussions"
         description="Start and track multi-agent discussions for your teams."
@@ -34,6 +34,7 @@ export function DiscussionsPage() {
 
       {!isLoading && !isError && data?.length === 0 ? (
         <EmptyState
+          icon={MessagesSquare}
           title="No discussions yet"
           description="Create a discussion to run your AI council against a question."
           actionLabel="New Discussion"

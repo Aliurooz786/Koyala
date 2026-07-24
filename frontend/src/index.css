@@ -31,24 +31,24 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: #f4f7f6;
-  --foreground: #12201e;
+  --radius: 0.75rem;
+  --background: #f3f6f5;
+  --foreground: #10211e;
   --card: #ffffff;
-  --card-foreground: #12201e;
+  --card-foreground: #10211e;
   --popover: #ffffff;
-  --popover-foreground: #12201e;
+  --popover-foreground: #10211e;
   --primary: #0f766e;
   --primary-foreground: #f0fdfa;
-  --secondary: #e7efed;
-  --secondary-foreground: #1a3a36;
+  --secondary: #e6efed;
+  --secondary-foreground: #163833;
   --muted: #e8eeec;
-  --muted-foreground: #5b6f6b;
-  --accent: #d9f3ee;
-  --accent-foreground: #0f4f49;
+  --muted-foreground: #5a6e6a;
+  --accent: #d7f2ec;
+  --accent-foreground: #0d4c46;
   --destructive: #dc2626;
-  --border: #d5e0dd;
-  --input: #d5e0dd;
+  --border: #d2deda;
+  --input: #d2deda;
   --ring: #0f766e;
 }
 
@@ -59,13 +59,14 @@
 
   html {
     @apply antialiased;
+    scroll-behavior: smooth;
   }
 
   body {
     @apply min-h-screen bg-background font-sans text-foreground;
     background-image:
-      radial-gradient(ellipse 80% 50% at 0% -10%, rgb(15 118 110 / 0.08), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(15 118 110 / 0.05), transparent);
+      radial-gradient(ellipse 90% 55% at 0% -15%, rgb(15 118 110 / 0.09), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 100% 0%, rgb(14 116 144 / 0.05), transparent 50%);
     background-attachment: fixed;
   }
 

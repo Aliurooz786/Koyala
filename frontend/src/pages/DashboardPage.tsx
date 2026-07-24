@@ -66,14 +66,14 @@ export function DashboardPage() {
     <div>
       <PageHeader
         title="Dashboard"
-        description="Configure AI teams and staff agents. Discussions come in the next sprint."
+        description="Staff AI teams, run multi-agent discussions, and review executive summaries."
         actions={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline">
-              <Link to="/agents">Manage Agents</Link>
+              <Link to="/discussions">View Discussions</Link>
             </Button>
             <Button asChild>
-              <Link to="/teams">Manage Teams</Link>
+              <Link to="/discussions/new">New Discussion</Link>
             </Button>
           </div>
         }
@@ -139,16 +139,14 @@ export function DashboardPage() {
               {[
                 'Create a Team',
                 'Add Agents',
-                'Start a Discussion (Sprint 3)',
-                'Review responses & summary (Sprint 4)',
+                'Start a Discussion',
+                'Review responses & summary',
               ].map((step, index) => (
                 <li key={step} className="flex items-center gap-3">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
                     {index + 1}
                   </span>
-                  <span className={index <= 1 ? 'font-medium text-foreground' : 'text-muted-foreground'}>
-                    {step}
-                  </span>
+                  <span className="font-medium text-foreground">{step}</span>
                 </li>
               ))}
             </ol>
@@ -157,14 +155,14 @@ export function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Sprint 2 scope</CardTitle>
-            <CardDescription>Teams + Agent management.</CardDescription>
+            <CardTitle>MVP ready</CardTitle>
+            <CardDescription>Full journey from teams to executive summary.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>Available now: Dashboard, Teams, Agents (list/create/edit/delete on team detail).</p>
-            <p>Coming next: Discussions, multi-agent execution, and Summary.</p>
+            <p>Dashboard, Teams, Agents, Discussions, Results, and Summary are available.</p>
+            <p>Open a completed discussion to review the council’s decision artifact.</p>
             <Button asChild variant="outline">
-              <Link to="/agents">Go to Agents</Link>
+              <Link to="/discussions">Go to Discussions</Link>
             </Button>
           </CardContent>
         </Card>

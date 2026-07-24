@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, Users } from 'lucide-react'
 import { PageHeader, EmptyState, ErrorState } from '@/components/shared/PageStates'
 import { LoadingStates } from '@/components/shared/LoadingStates'
 import { Button } from '@/components/ui/button'
@@ -13,10 +13,10 @@ export function TeamsPage() {
   const [createOpen, setCreateOpen] = useState(false)
 
   return (
-    <div>
+    <div className="mx-auto max-w-6xl">
       <PageHeader
         title="Teams"
-        description="Create and manage AI councils that will later host agents and discussions."
+        description="Create and manage AI councils that host agents and run discussions."
         actions={
           <Button onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4" />
@@ -33,6 +33,7 @@ export function TeamsPage() {
 
       {!isLoading && !isError && data?.length === 0 ? (
         <EmptyState
+          icon={Users}
           title="No teams yet"
           description="Create your first team to begin staffing an AI council."
           actionLabel="Create Team"
@@ -42,9 +43,7 @@ export function TeamsPage() {
 
       {!isLoading && !isError && data && data.length > 0 ? (
         <div className="space-y-3">
-          {isFetching ? (
-            <p className="text-xs text-muted-foreground">Refreshing…</p>
-          ) : null}
+          {isFetching ? <p className="text-xs text-muted-foreground">Refreshing…</p> : null}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {data.map((team) => (
               <TeamCard key={team.id} team={team} />

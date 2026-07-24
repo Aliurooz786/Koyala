@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Loader2 } from 'lucide-react'
+import { ArrowLeft, Calendar, Loader2, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { AgentResponseGrid } from '@/features/discussions/components/AgentResponseGrid'
 import { DiscussionStatusBadge } from '@/features/discussions/components/DiscussionStatusBadge'
@@ -11,9 +11,9 @@ import {
   useExecuteDiscussion,
   useGenerateSummary,
 } from '@/features/discussions/hooks/useDiscussions'
-import { ErrorState, PageHeader } from '@/components/shared/PageStates'
+import { ErrorState } from '@/components/shared/PageStates'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getErrorMessage } from '@/lib/api/client'
 import { formatDate } from '@/lib/utils'
@@ -81,18 +81,21 @@ export function DiscussionDetailPage() {
 
   if (discussionQuery.isLoading) {
     return (
-      <div className="space-y-6">
-        <Skeleton className="h-8 w-56" />
-        <Skeleton className="h-4 w-96 max-w-full" />
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-40" />
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-2/3" />
-          </CardContent>
-        </Card>
+      <div className="space-y-8">
+        <Skeleton className="h-8 w-40" />
+        <div className="space-y-3">
+          <Skeleton className="h-10 w-2/3 max-w-xl" />
+          <Skeleton className="h-4 w-48" />
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="h-20 rounded-xl" />
+          ))}
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Skeleton className="h-64 rounded-xl" />
+          <Skeleton className="h-64 rounded-xl" />
+        </div>
       </div>
     )
   }
@@ -116,103 +119,119 @@ export function DiscussionDetailPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-6xl space-y-10">
       <div>
-        <Button asChild variant="ghost" className="mb-4 -ml-2">
+        <Button asChild variant="ghost" className="mb-4 -ml-2 text-muted-foreground">
           <Link to="/discussions">
             <ArrowLeft className="h-4 w-4" />
             Back to Discussions
           </Link>
         </Button>
 
-        <PageHeader
-          title={discussion.topic}
-          description={discussion.teamName ? `Team · ${discussion.teamName}` : undefined}
-          actions={
-            <div className="flex flex-wrap items-center gap-2">
-              <DiscussionStatusBadge status={discussion.status} />
-              {canRun ? (
-                <RunDiscussionButton
-                  loading={executeMutation.isPending}
-                  onClick={() => void handleRun()}
-                />
-              ) : null}
-              {canGenerateSummary ? (
-                <Button
-                  variant="secondary"
-                  disabled={summaryMutation.isPending}
-                  onClick={() => void handleGenerateSummary()}
-                >
-                  {summaryMutation.isPending ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : null}
-                  Generate Summary
-                </Button>
-              ) : null}
-            </div>
-          }
-        />
+        <div className="flex flex-col gap-5 border-b border-border/70 pb-6 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              Discussion results
+            </p>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+              {discussion.topic}
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground md:text-[15px]">
+              {discussion.question}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <DiscussionStatusBadge status={discussion.status} />
+            {canRun ? (
+              <RunDiscussionButton
+                loading={executeMutation.isPending}
+                onClick={() => void handleRun()}
+              />
+            ) : null}
+            {canGenerateSummary ? (
+              <Button
+                variant="secondary"
+                disabled={summaryMutation.isPending}
+                onClick={() => void handleGenerateSummary()}
+              >
+                {summaryMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : null}
+                Generate Summary
+              </Button>
+            ) : null}
+          </div>
+        </div>
       </div>
 
       {isProcessing ? (
-        <div className="flex items-center gap-2 rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+        <div className="flex items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
           <Loader2 className="h-4 w-4 animate-spin" />
           Agents are deliberating… status updates every few seconds.
         </div>
       ) : null}
 
       {discussion.warnings ? (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
           {discussion.warnings}
         </div>
       ) : null}
 
-      {/* Top: Discussion header metadata */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Discussion</CardTitle>
-          <CardDescription>Topic, team, status, and question</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4 text-sm">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <p className="text-muted-foreground">Topic</p>
-              <p className="font-medium text-foreground">{discussion.topic}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Team</p>
-              <p className="font-medium text-foreground">{discussion.teamName || '—'}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Status</p>
-              <div className="mt-1">
-                <DiscussionStatusBadge status={discussion.status} />
-              </div>
-            </div>
-            <div>
-              <p className="text-muted-foreground">Created</p>
-              <p className="font-medium text-foreground">{formatDate(discussion.createdAt)}</p>
-            </div>
-          </div>
-          <div>
-            <p className="text-muted-foreground">Question</p>
-            <p className="mt-1 whitespace-pre-wrap font-medium leading-relaxed text-foreground">
-              {discussion.question}
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Top meta strip */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <MetaTile label="Topic" value={discussion.topic} />
+        <MetaTile
+          label="Team"
+          value={discussion.teamName || '—'}
+          icon={<Users className="h-3.5 w-3.5" />}
+        />
+        <MetaTile
+          label="Status"
+          value={<DiscussionStatusBadge status={discussion.status} />}
+        />
+        <MetaTile
+          label="Created"
+          value={formatDate(discussion.createdAt)}
+          icon={<Calendar className="h-3.5 w-3.5" />}
+        />
+      </div>
 
-      {/* Middle: Agent responses */}
+      {/* Middle: responses */}
       <AgentResponseGrid responses={responses} isProcessing={isProcessing} />
 
-      {/* Bottom: Summary */}
-      <SummaryPanel
-        summary={discussion.summary}
-        canGenerate={canGenerateSummary}
-        generating={summaryMutation.isPending}
-        onGenerate={() => void handleGenerateSummary()}
-      />
+      {/* Bottom: summary */}
+      <div className="border-t border-border/70 pt-10">
+        <SummaryPanel
+          summary={discussion.summary}
+          canGenerate={canGenerateSummary}
+          generating={summaryMutation.isPending}
+          onGenerate={() => void handleGenerateSummary()}
+        />
+      </div>
     </div>
+  )
+}
+
+function MetaTile({
+  label,
+  value,
+  icon,
+}: {
+  label: string
+  value: ReactNode
+  icon?: ReactNode
+}) {
+  return (
+    <Card className="border-border/70 shadow-sm">
+      <CardContent className="space-y-1.5 p-4">
+        <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          {icon}
+          {label}
+        </p>
+        <div className="text-sm font-semibold text-foreground [&_*]:font-semibold">
+          {typeof value === 'string' ? <p className="line-clamp-2">{value}</p> : value}
+        </div>
+      </CardContent>
+    </Card>
   )
 }

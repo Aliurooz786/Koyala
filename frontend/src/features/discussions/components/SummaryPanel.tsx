@@ -1,9 +1,16 @@
-import { Loader2, Sparkles } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import {
+  AlertTriangle,
+  CheckSquare,
+  FileText,
+  Lightbulb,
+  Loader2,
+  Sparkles,
+} from 'lucide-react'
 import type { DiscussionSummary } from '@/types/discussion'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Separator } from '@/components/ui/separator'
-import { formatDateTime } from '@/lib/utils'
+import { formatDateTime, cn } from '@/lib/utils'
 
 interface SummaryPanelProps {
   summary?: DiscussionSummary | null
@@ -12,12 +19,28 @@ interface SummaryPanelProps {
   onGenerate?: () => void
 }
 
-function SummarySection({ title, body }: { title: string; body: string }) {
+interface SummaryBlockProps {
+  title: string
+  body: string
+  icon: LucideIcon
+  accent: string
+}
+
+function SummaryBlock({ title, body, icon: Icon, accent }: SummaryBlockProps) {
   return (
-    <div className="space-y-2">
-      <h3 className="text-sm font-semibold tracking-wide text-foreground">{title}</h3>
-      <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">{body}</p>
-    </div>
+    <Card className="overflow-hidden border-border/80 shadow-sm">
+      <CardHeader className={cn('space-y-0 border-b border-border/50 pb-3', accent)}>
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-card/80">
+            <Icon className="h-4 w-4" />
+          </div>
+          <CardTitle className="text-sm font-semibold tracking-wide">{title}</CardTitle>
+        </div>
+      </CardHeader>
+      <CardContent className="pt-4">
+        <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">{body}</p>
+      </CardContent>
+    </Card>
   )
 }
 
@@ -29,46 +52,68 @@ export function SummaryPanel({
 }: SummaryPanelProps) {
   if (summary) {
     return (
-      <section className="space-y-4">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="font-display text-lg font-semibold tracking-tight">Final decision</h2>
-            <p className="text-sm text-muted-foreground">
-              Lead Architect synthesis of all agent responses
-              {summary.createdAt ? ` · ${formatDateTime(summary.createdAt)}` : ''}
-            </p>
-          </div>
+      <section className="space-y-5">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Decision</p>
+          <h2 className="mt-1 font-display text-xl font-semibold tracking-tight">Final summary</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Lead Architect synthesis of all agent responses
+            {summary.createdAt ? ` · ${formatDateTime(summary.createdAt)}` : ''}
+          </p>
         </div>
 
-        <Card>
-          <CardContent className="space-y-6 p-6">
-            <SummarySection title="1. Executive Summary" body={summary.summary} />
-            <Separator />
-            <SummarySection title="2. Recommendations" body={summary.recommendations} />
-            <Separator />
-            <SummarySection title="3. Risks" body={summary.risks} />
-            <Separator />
-            <SummarySection title="4. Action Items" body={summary.actionItems} />
-          </CardContent>
-        </Card>
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div className="lg:col-span-2">
+            <SummaryBlock
+              title="Executive Summary"
+              body={summary.summary}
+              icon={FileText}
+              accent="bg-teal-50/80"
+            />
+          </div>
+          <SummaryBlock
+            title="Recommendations"
+            body={summary.recommendations}
+            icon={Lightbulb}
+            accent="bg-sky-50/80"
+          />
+          <SummaryBlock
+            title="Risks"
+            body={summary.risks}
+            icon={AlertTriangle}
+            accent="bg-amber-50/80"
+          />
+          <div className="lg:col-span-2">
+            <SummaryBlock
+              title="Action Items"
+              body={summary.actionItems}
+              icon={CheckSquare}
+              accent="bg-emerald-50/80"
+            />
+          </div>
+        </div>
       </section>
     )
   }
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold tracking-tight">Final decision</h2>
-        <p className="text-sm text-muted-foreground">Summary appears after generation.</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Decision</p>
+        <h2 className="mt-1 font-display text-xl font-semibold tracking-tight">Final summary</h2>
+        <p className="mt-1 text-sm text-muted-foreground">Summary appears after generation.</p>
       </div>
-      <Card className="border-dashed">
-        <CardHeader>
+      <Card className="border-dashed border-border/80 bg-card/70">
+        <CardHeader className="items-center text-center sm:items-start sm:text-left">
+          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+            <Sparkles className="h-5 w-5" />
+          </div>
           <CardTitle className="text-base">No summary yet</CardTitle>
           <CardDescription>
-            Generate summary to view final recommendation, risks, and action items.
+            Generate a summary to view the executive recommendation, risks, and action items.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center sm:justify-start">
           {canGenerate && onGenerate ? (
             <Button onClick={onGenerate} disabled={generating}>
               {generating ? (
