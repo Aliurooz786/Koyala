@@ -59,6 +59,8 @@ export type {
   Discussion,
   DiscussionStatus,
   DiscussionMode,
+  DiscussionAgentResult,
+  DiscussionSummary,
   StartDiscussionRequest,
   ExecuteDiscussionResponse,
 } from '@/types/discussion'

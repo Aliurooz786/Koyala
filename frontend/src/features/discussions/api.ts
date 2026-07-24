@@ -1,6 +1,7 @@
 import { apiClient } from '@/lib/api/client'
 import type {
   Discussion,
+  DiscussionSummary,
   ExecuteDiscussionResponse,
   StartDiscussionRequest,
 } from '@/types/discussion'
@@ -25,6 +26,13 @@ export async function startDiscussion(payload: StartDiscussionRequest): Promise<
 export async function executeDiscussion(discussionId: string): Promise<ExecuteDiscussionResponse> {
   const { data } = await apiClient.post<ExecuteDiscussionResponse>(
     `/api/discussions/${discussionId}/execute`,
+  )
+  return data
+}
+
+export async function generateSummary(discussionId: string): Promise<DiscussionSummary> {
+  const { data } = await apiClient.post<DiscussionSummary>(
+    `/api/discussions/${discussionId}/summary`,
   )
   return data
 }

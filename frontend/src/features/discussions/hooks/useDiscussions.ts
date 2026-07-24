@@ -3,6 +3,7 @@ import {
   executeDiscussion,
   fetchDiscussion,
   fetchDiscussions,
+  generateSummary,
   startDiscussion,
 } from '@/features/discussions/api'
 import { queryKeys } from '@/lib/query-keys'
@@ -72,6 +73,23 @@ export function useExecuteDiscussion(discussionId: string) {
                 createdAt: new Date().toISOString(),
                 updatedAt: new Date().toISOString(),
               },
+      )
+      void queryClient.invalidateQueries({ queryKey: queryKeys.discussion(discussionId) })
+    },
+  })
+}
+
+export function useGenerateSummary(discussionId: string) {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: () => generateSummary(discussionId),
+    onSuccess: (summary) => {
+      void queryClient.invalidateQueries({ queryKey: ['discussions', 'history'] })
+      queryClient.setQueryData(
+        queryKeys.discussion(discussionId),
+        (current: Discussion | undefined) =>
+          current ? { ...current, summary } : current,
       )
       void queryClient.invalidateQueries({ queryKey: queryKeys.discussion(discussionId) })
     },
