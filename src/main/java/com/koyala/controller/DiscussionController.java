@@ -2,10 +2,12 @@ package com.koyala.controller;
 
 import com.koyala.dto.ApiResponse;
 import com.koyala.dto.DiscussionResponse;
+import com.koyala.dto.DiscussionSummaryResponse;
 import com.koyala.dto.ExecuteDiscussionResponse;
 import com.koyala.dto.StartDiscussionRequest;
 import com.koyala.service.DiscussionExecutionService;
 import com.koyala.service.DiscussionService;
+import com.koyala.service.DiscussionSummaryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -28,6 +30,7 @@ public class DiscussionController {
 
     private final DiscussionService discussionService;
     private final DiscussionExecutionService discussionExecutionService;
+    private final DiscussionSummaryService discussionSummaryService;
 
     @PostMapping("/start")
     public ResponseEntity<ApiResponse<DiscussionResponse>> startDiscussion(
@@ -41,6 +44,13 @@ public class DiscussionController {
             @PathVariable UUID discussionId) {
         ExecuteDiscussionResponse result = discussionExecutionService.executeDiscussion(discussionId);
         return ResponseEntity.accepted().body(ApiResponse.ok(result));
+    }
+
+    @PostMapping("/{discussionId}/summary")
+    public ResponseEntity<ApiResponse<DiscussionSummaryResponse>> generateSummary(
+            @PathVariable UUID discussionId) {
+        DiscussionSummaryResponse summary = discussionSummaryService.generateSummary(discussionId);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(summary));
     }
 
     @GetMapping("/history")

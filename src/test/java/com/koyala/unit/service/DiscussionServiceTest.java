@@ -11,6 +11,7 @@ import com.koyala.exception.ErrorCode;
 import com.koyala.exception.ResourceNotFoundException;
 import com.koyala.repository.AgentExecutionRepository;
 import com.koyala.repository.DiscussionRepository;
+import com.koyala.repository.DiscussionSummaryRepository;
 import com.koyala.repository.TeamRepository;
 import com.koyala.service.DiscussionService;
 import org.junit.jupiter.api.BeforeEach;
@@ -43,6 +44,9 @@ class DiscussionServiceTest {
 
     @Mock
     private AgentExecutionRepository agentExecutionRepository;
+
+    @Mock
+    private DiscussionSummaryRepository discussionSummaryRepository;
 
     @InjectMocks
     private DiscussionService discussionService;
@@ -124,12 +128,15 @@ class DiscussionServiceTest {
         when(discussionRepository.findById(discussion.getId())).thenReturn(Optional.of(discussion));
         when(agentExecutionRepository.findByDiscussionIdOrderByCreatedAtAsc(discussion.getId()))
                 .thenReturn(List.of());
+        when(discussionSummaryRepository.findByDiscussionId(discussion.getId()))
+                .thenReturn(Optional.empty());
 
         DiscussionResponse response = discussionService.getDiscussion(discussion.getId());
 
         assertThat(response.getId()).isEqualTo(discussion.getId());
         assertThat(response.getStatus()).isEqualTo(DiscussionStatus.PROCESSING);
         assertThat(response.getAgentResponses()).isEmpty();
+        assertThat(response.getSummary()).isNull();
     }
 
     @Test

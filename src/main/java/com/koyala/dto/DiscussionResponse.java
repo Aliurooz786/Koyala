@@ -30,4 +30,5 @@ public class DiscussionResponse {
     private Instant createdAt;
     private Instant updatedAt;
     private List<DiscussionAgentResult> agentResponses;
+    private DiscussionSummaryResponse summary;
 }

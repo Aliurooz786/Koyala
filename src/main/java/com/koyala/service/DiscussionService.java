@@ -2,17 +2,20 @@ package com.koyala.service;
 
 import com.koyala.dto.DiscussionAgentResult;
 import com.koyala.dto.DiscussionResponse;
+import com.koyala.dto.DiscussionSummaryResponse;
 import com.koyala.dto.StartDiscussionRequest;
 import com.koyala.entity.AgentExecution;
 import com.koyala.entity.Discussion;
 import com.koyala.entity.DiscussionMode;
 import com.koyala.entity.DiscussionStatus;
+import com.koyala.entity.DiscussionSummary;
 import com.koyala.entity.Team;
 import com.koyala.exception.ApiException;
 import com.koyala.exception.ErrorCode;
 import com.koyala.exception.ResourceNotFoundException;
 import com.koyala.repository.AgentExecutionRepository;
 import com.koyala.repository.DiscussionRepository;
+import com.koyala.repository.DiscussionSummaryRepository;
 import com.koyala.repository.TeamRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -37,6 +40,7 @@ public class DiscussionService {
     private final DiscussionRepository discussionRepository;
     private final TeamRepository teamRepository;
     private final AgentExecutionRepository agentExecutionRepository;
+    private final DiscussionSummaryRepository discussionSummaryRepository;
 
     @Transactional
     public DiscussionResponse startDiscussion(StartDiscussionRequest request) {
@@ -74,6 +78,8 @@ public class DiscussionService {
         Discussion discussion = findDiscussionOrThrow(id);
         DiscussionResponse response = toResponse(discussion);
         response.setAgentResponses(loadAgentResponses(id));
+        discussionSummaryRepository.findByDiscussionId(id)
+                .ifPresent(summary -> response.setSummary(toSummaryResponse(summary)));
         return response;
     }
 
@@ -190,6 +196,17 @@ public class DiscussionService {
                 .status(execution.getStatus())
                 .response(execution.getResponse())
                 .createdAt(execution.getCreatedAt())
+                .build();
+    }
+
+    private DiscussionSummaryResponse toSummaryResponse(DiscussionSummary summary) {
+        return DiscussionSummaryResponse.builder()
+                .discussionId(summary.getDiscussion().getId())
+                .summary(summary.getSummary())
+                .recommendations(summary.getRecommendations())
+                .risks(summary.getRisks())
+                .actionItems(summary.getActionItems())
+                .createdAt(summary.getCreatedAt())
                 .build();
     }
 }

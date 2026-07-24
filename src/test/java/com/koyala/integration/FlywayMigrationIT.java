@@ -31,15 +31,15 @@ class FlywayMigrationIT {
     }
 
     @Test
-    void flywayV1ThroughV6Applied() {
+    void flywayV1ThroughV7Applied() {
         Integer count = jdbcTemplate.queryForObject(
                 """
                         SELECT COUNT(*)
                         FROM flyway_schema_history
-                        WHERE version IN ('1', '2', '3', '4', '5', '6')
+                        WHERE version IN ('1', '2', '3', '4', '5', '6', '7')
                           AND success = true
                         """,
                 Integer.class);
-        assertThat(count).isEqualTo(6);
+        assertThat(count).isEqualTo(7);
     }
 }
