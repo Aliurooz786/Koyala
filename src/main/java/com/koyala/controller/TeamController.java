@@ -1,9 +1,11 @@
 package com.koyala.controller;
 
+import com.koyala.dto.AgentResponse;
 import com.koyala.dto.ApiResponse;
 import com.koyala.dto.CreateTeamRequest;
 import com.koyala.dto.TeamResponse;
 import com.koyala.dto.UpdateTeamRequest;
+import com.koyala.service.AgentService;
 import com.koyala.service.TeamService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,7 @@ import java.util.UUID;
 public class TeamController {
 
     private final TeamService teamService;
+    private final AgentService agentService;
 
     @PostMapping
     public ResponseEntity<ApiResponse<TeamResponse>> createTeam(
@@ -43,6 +46,12 @@ public class TeamController {
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<TeamResponse>> getTeam(@PathVariable UUID id) {
         return ResponseEntity.ok(ApiResponse.ok(teamService.getTeam(id)));
+    }
+
+    @GetMapping("/{teamId}/agents")
+    public ResponseEntity<ApiResponse<List<AgentResponse>>> getAgentsByTeam(
+            @PathVariable UUID teamId) {
+        return ResponseEntity.ok(ApiResponse.ok(agentService.getAgentsByTeam(teamId)));
     }
 
     @PutMapping("/{id}")
