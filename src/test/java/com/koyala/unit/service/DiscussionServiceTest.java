@@ -9,6 +9,7 @@ import com.koyala.entity.Team;
 import com.koyala.exception.ApiException;
 import com.koyala.exception.ErrorCode;
 import com.koyala.exception.ResourceNotFoundException;
+import com.koyala.repository.AgentExecutionRepository;
 import com.koyala.repository.DiscussionRepository;
 import com.koyala.repository.TeamRepository;
 import com.koyala.service.DiscussionService;
@@ -39,6 +40,9 @@ class DiscussionServiceTest {
 
     @Mock
     private TeamRepository teamRepository;
+
+    @Mock
+    private AgentExecutionRepository agentExecutionRepository;
 
     @InjectMocks
     private DiscussionService discussionService;
@@ -118,11 +122,14 @@ class DiscussionServiceTest {
     @Test
     void getDiscussion_returnsDiscussion() {
         when(discussionRepository.findById(discussion.getId())).thenReturn(Optional.of(discussion));
+        when(agentExecutionRepository.findByDiscussionIdOrderByCreatedAtAsc(discussion.getId()))
+                .thenReturn(List.of());
 
         DiscussionResponse response = discussionService.getDiscussion(discussion.getId());
 
         assertThat(response.getId()).isEqualTo(discussion.getId());
         assertThat(response.getStatus()).isEqualTo(DiscussionStatus.PROCESSING);
+        assertThat(response.getAgentResponses()).isEmpty();
     }
 
     @Test

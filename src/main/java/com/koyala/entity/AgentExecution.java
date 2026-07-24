@@ -36,6 +36,10 @@ public class AgentExecution {
     @JoinColumn(name = "agent_id", nullable = false)
     private Agent agent;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "discussion_id")
+    private Discussion discussion;
+
     @Column(nullable = false, length = 5000)
     private String question;
 

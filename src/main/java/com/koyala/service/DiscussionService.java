@@ -1,7 +1,9 @@
 package com.koyala.service;
 
+import com.koyala.dto.DiscussionAgentResult;
 import com.koyala.dto.DiscussionResponse;
 import com.koyala.dto.StartDiscussionRequest;
+import com.koyala.entity.AgentExecution;
 import com.koyala.entity.Discussion;
 import com.koyala.entity.DiscussionMode;
 import com.koyala.entity.DiscussionStatus;
@@ -9,6 +11,7 @@ import com.koyala.entity.Team;
 import com.koyala.exception.ApiException;
 import com.koyala.exception.ErrorCode;
 import com.koyala.exception.ResourceNotFoundException;
+import com.koyala.repository.AgentExecutionRepository;
 import com.koyala.repository.DiscussionRepository;
 import com.koyala.repository.TeamRepository;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +36,7 @@ public class DiscussionService {
 
     private final DiscussionRepository discussionRepository;
     private final TeamRepository teamRepository;
+    private final AgentExecutionRepository agentExecutionRepository;
 
     @Transactional
     public DiscussionResponse startDiscussion(StartDiscussionRequest request) {
@@ -67,7 +71,10 @@ public class DiscussionService {
 
     @Transactional(readOnly = true)
     public DiscussionResponse getDiscussion(UUID id) {
-        return toResponse(findDiscussionOrThrow(id));
+        Discussion discussion = findDiscussionOrThrow(id);
+        DiscussionResponse response = toResponse(discussion);
+        response.setAgentResponses(loadAgentResponses(id));
+        return response;
     }
 
     @Transactional(readOnly = true)
@@ -167,6 +174,22 @@ public class DiscussionService {
                 .warnings(discussion.getWarnings())
                 .createdAt(discussion.getCreatedAt())
                 .updatedAt(discussion.getUpdatedAt())
+                .build();
+    }
+
+    private List<DiscussionAgentResult> loadAgentResponses(UUID discussionId) {
+        return agentExecutionRepository.findByDiscussionIdOrderByCreatedAtAsc(discussionId).stream()
+                .map(this::toAgentResult)
+                .toList();
+    }
+
+    private DiscussionAgentResult toAgentResult(AgentExecution execution) {
+        return DiscussionAgentResult.builder()
+                .agentId(execution.getAgent().getId())
+                .agentName(execution.getAgent().getName())
+                .status(execution.getStatus())
+                .response(execution.getResponse())
+                .createdAt(execution.getCreatedAt())
                 .build();
     }
 }

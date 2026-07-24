@@ -9,4 +9,8 @@ import java.util.UUID;
 public interface AgentExecutionRepository extends JpaRepository<AgentExecution, UUID> {
 
     List<AgentExecution> findByAgentIdOrderByCreatedAtDesc(UUID agentId);
+
+    List<AgentExecution> findByDiscussionIdOrderByCreatedAtAsc(UUID discussionId);
+
+    long countByDiscussionId(UUID discussionId);
 }
