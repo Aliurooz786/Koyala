@@ -6,6 +6,7 @@ import { Sidebar } from '@/app/layout/Sidebar'
 const titles: Record<string, string> = {
   '/dashboard': 'Dashboard',
   '/teams': 'Teams',
+  '/agents': 'Agents',
 }
 
 export function AppShell() {

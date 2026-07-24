@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button'
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, enabled: true },
   { to: '/teams', label: 'Teams', icon: Users, enabled: true },
-  { to: '/agents', label: 'Agents', icon: Bot, enabled: false },
+  { to: '/agents', label: 'Agents', icon: Bot, enabled: true },
   { to: '/discussions', label: 'Discussions', icon: MessagesSquare, enabled: false },
 ] as const
 

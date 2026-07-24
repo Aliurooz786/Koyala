@@ -66,9 +66,4 @@ export interface Discussion {
   updatedAt: string
 }
 
-export interface Agent {
-  id: string
-  teamId: string
-  name: string
-  status: string
-}
+export type { Agent, AgentStatus, CreateAgentRequest, UpdateAgentRequest } from '@/types/agent'

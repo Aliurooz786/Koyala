@@ -66,11 +66,16 @@ export function DashboardPage() {
     <div>
       <PageHeader
         title="Dashboard"
-        description="Configure AI teams, then run discussions. Sprint 1 covers teams and foundation."
+        description="Configure AI teams and staff agents. Discussions come in the next sprint."
         actions={
-          <Button asChild>
-            <Link to="/teams">Manage Teams</Link>
-          </Button>
+          <div className="flex gap-2">
+            <Button asChild variant="outline">
+              <Link to="/agents">Manage Agents</Link>
+            </Button>
+            <Button asChild>
+              <Link to="/teams">Manage Teams</Link>
+            </Button>
+          </div>
         }
       />
 
@@ -94,7 +99,7 @@ export function DashboardPage() {
             <KpiCard
               label="Total Agents"
               value="—"
-              hint="Placeholder · Agents UI in Sprint 2"
+              hint="Open a team to manage agents · Sprint 2"
               icon={Bot}
             />
             <KpiCard
@@ -133,7 +138,7 @@ export function DashboardPage() {
             <ol className="space-y-3 text-sm">
               {[
                 'Create a Team',
-                'Add Agents (Sprint 2)',
+                'Add Agents',
                 'Start a Discussion (Sprint 3)',
                 'Review responses & summary (Sprint 4)',
               ].map((step, index) => (
@@ -141,7 +146,7 @@ export function DashboardPage() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground">
                     {index + 1}
                   </span>
-                  <span className={index === 0 ? 'font-medium text-foreground' : 'text-muted-foreground'}>
+                  <span className={index <= 1 ? 'font-medium text-foreground' : 'text-muted-foreground'}>
                     {step}
                   </span>
                 </li>
@@ -152,14 +157,14 @@ export function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Sprint 1 scope</CardTitle>
-            <CardDescription>Foundation screens only.</CardDescription>
+            <CardTitle>Sprint 2 scope</CardTitle>
+            <CardDescription>Teams + Agent management.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>Available now: Dashboard, Teams list, Create Team, Team detail.</p>
-            <p>Coming next: Agents, Discussions, multi-agent execution, and Summary.</p>
+            <p>Available now: Dashboard, Teams, Agents (list/create/edit/delete on team detail).</p>
+            <p>Coming next: Discussions, multi-agent execution, and Summary.</p>
             <Button asChild variant="outline">
-              <Link to="/teams">Go to Teams</Link>
+              <Link to="/agents">Go to Agents</Link>
             </Button>
           </CardContent>
         </Card>
