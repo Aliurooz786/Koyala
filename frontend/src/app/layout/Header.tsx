@@ -15,7 +15,7 @@ export function Header({ title, onOpenMobileNav }: HeaderProps) {
       </Button>
       <div className="min-w-0 flex-1">
         <p className="truncate font-display text-sm font-semibold text-foreground md:text-base">{title}</p>
-        <p className="hidden text-xs text-muted-foreground sm:block">Sprint 2 · Teams & Agents</p>
+        <p className="hidden text-xs text-muted-foreground sm:block">Sprint 3 · Discussions</p>
       </div>
       <div className="hidden items-center gap-2 sm:flex">
         <span className="rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground">

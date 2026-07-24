@@ -55,15 +55,12 @@ export interface CreateTeamRequest {
   description?: string
 }
 
-export interface Discussion {
-  id: string
-  teamId: string
-  teamName?: string
-  topic: string
-  question: string
-  status: string
-  createdAt: string
-  updatedAt: string
-}
+export type {
+  Discussion,
+  DiscussionStatus,
+  DiscussionMode,
+  StartDiscussionRequest,
+  ExecuteDiscussionResponse,
+} from '@/types/discussion'
 
 export type { Agent, AgentStatus, CreateAgentRequest, UpdateAgentRequest } from '@/types/agent'

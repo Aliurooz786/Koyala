@@ -7,6 +7,8 @@ const titles: Record<string, string> = {
   '/dashboard': 'Dashboard',
   '/teams': 'Teams',
   '/agents': 'Agents',
+  '/discussions': 'Discussions',
+  '/discussions/new': 'New Discussion',
 }
 
 export function AppShell() {
@@ -16,6 +18,12 @@ export function AppShell() {
 
   const title = useMemo(() => {
     if (location.pathname.startsWith('/teams/')) return 'Team Details'
+    if (
+      location.pathname.startsWith('/discussions/') &&
+      location.pathname !== '/discussions/new'
+    ) {
+      return 'Discussion'
+    }
     return titles[location.pathname] ?? 'Koyala'
   }, [location.pathname])
 
