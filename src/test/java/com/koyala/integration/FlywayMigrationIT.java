@@ -29,4 +29,17 @@ class FlywayMigrationIT {
                 Integer.class);
         assertThat(count).isEqualTo(1);
     }
+
+    @Test
+    void flywayV1ThroughV4Applied() {
+        Integer count = jdbcTemplate.queryForObject(
+                """
+                        SELECT COUNT(*)
+                        FROM flyway_schema_history
+                        WHERE version IN ('1', '2', '3', '4')
+                          AND success = true
+                        """,
+                Integer.class);
+        assertThat(count).isEqualTo(4);
+    }
 }
