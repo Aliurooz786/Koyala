@@ -1,0 +1,15 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+management:
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.koyala: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

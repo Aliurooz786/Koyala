@@ -1,0 +1,15 @@
+spring:
+  config:
+    activate:
+      on-profile: local
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.koyala: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG

@@ -1,0 +1,23 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  flyway:
+    out-of-order: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.koyala: INFO
+    com.koyala.ai: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

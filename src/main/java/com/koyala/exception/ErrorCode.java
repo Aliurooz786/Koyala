@@ -1,0 +1,27 @@
+package com.koyala.exception;
+
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+
+@Getter
+public enum ErrorCode {
+
+    VALIDATION_ERROR(HttpStatus.BAD_REQUEST),
+    BAD_REQUEST(HttpStatus.BAD_REQUEST),
+    NOT_FOUND(HttpStatus.NOT_FOUND),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED),
+    FORBIDDEN(HttpStatus.FORBIDDEN),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR),
+    LLM_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE),
+    TEAM_NOT_FOUND(HttpStatus.NOT_FOUND),
+    AGENT_LIMIT_EXCEEDED(HttpStatus.BAD_REQUEST),
+    DISCUSSION_INVALID_STATE(HttpStatus.CONFLICT),
+    DOCUMENT_UNSUPPORTED_TYPE(HttpStatus.BAD_REQUEST),
+    AGENT_EXECUTION_FAILED(HttpStatus.INTERNAL_SERVER_ERROR);
+
+    private final HttpStatus defaultStatus;
+
+    ErrorCode(HttpStatus defaultStatus) {
+        this.defaultStatus = defaultStatus;
+    }
+}
